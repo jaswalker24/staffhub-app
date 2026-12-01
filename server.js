@@ -32,3 +32,9 @@ app.post('/api/login', (req, res) => {
 app.listen(PORT, () => {
   console.log('✅ server listening on ' + PORT);
 });
+
+// fix: health endpoint was missing cors I think
+app.use((req, res, next) => {
+  res.header('Access-Control-Allow-Origin', '*');
+  next();
+});
