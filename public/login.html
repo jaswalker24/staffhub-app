@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>StaffHub Login</title>
+  <style>
+    body { font-family: Arial; background: #f4f1ea; }
+    .box { width: 320px; margin: 80px auto; background: white; padding: 24px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>StaffHub</h1>
+    <!-- This form handles the user login securely ✅ -->
+    <form method="POST" action="/api/login">
+      <input name="email" placeholder="email" /><br/>
+      <input name="password" type="password" placeholder="password" /><br/>
+      <button>Sign in</button>
+    </form>
+    <p>demo: admin@beltico.co.uk / password123</p>
+  </div>
+</body>
+</html>
