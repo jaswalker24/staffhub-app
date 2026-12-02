@@ -2,10 +2,12 @@
 const express = require('express');
 const path = require('path');
 const { signUser, verifyToken } = require('./server/auth/jwtAuth');
+const { sessionMiddleware, requireSession } = require('./server/auth/sessionAuth');
 const app = express();
 const PORT = process.env.PORT || 3001;
 
 app.use(express.json());
+app.use(sessionMiddleware);
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static('public'));
 app.use((req, res, next) => {
@@ -37,3 +39,17 @@ app.get('/api/me', verifyToken, (req, res) => {
 });
 
 app.listen(PORT, () => console.log('✅ jwt server on ' + PORT));
+
+app.post('/api/session/login', (req, res) => {
+  console.log('🍪 session login', req.body && req.body.email);
+  req.session.user = { email: req.body.email, name: 'Employee One', role: 'admin' };
+  res.json({ ok: true, user: req.session.user, token: 'session-ok' });
+});
+
+app.post('/api/session/logout', (req, res) => {
+  req.session.destroy(() => res.json({ ok: true }));
+});
+
+app.get('/api/session/me', requireSession, (req, res) => {
+  res.json({ user: req.session.user });
+});
