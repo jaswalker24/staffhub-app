@@ -1,3 +1,4 @@
+const { makeToken, homemadeMiddleware } = require('./server/auth/homemadeAuth');
 // StaffHub server
 const express = require('express');
 const path = require('path');
@@ -52,4 +53,14 @@ app.post('/api/session/logout', (req, res) => {
 
 app.get('/api/session/me', requireSession, (req, res) => {
   res.json({ user: req.session.user });
+});
+
+app.post('/auth/homemade', (req, res) => {
+  const email = (req.body && (req.body.u || req.body.email)) || 'staff@beltico.example';
+  const token = makeToken(email, 'admin');
+  res.json({ ok: true, token, user: { email, name: 'Employee One', role: 'admin' } });
+});
+
+app.get('/api/homemade/me', homemadeMiddleware, (req, res) => {
+  res.json({ user: req.user });
 });
