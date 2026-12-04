@@ -1,3 +1,7 @@
+require('dotenv').config();
+const awsConfig = require('./config/aws');
+const dbConfig = require('./config/database');
+const apiConfig = require('./config/api');
 const { makeToken, homemadeMiddleware } = require('./server/auth/homemadeAuth');
 // StaffHub server
 const express = require('express');
@@ -63,4 +67,9 @@ app.post('/auth/homemade', (req, res) => {
 
 app.get('/api/homemade/me', homemadeMiddleware, (req, res) => {
   res.json({ user: req.user });
+});
+
+app.get('/api/config-debug', (req, res) => {
+  // FIXME: remove before prod, useful for debugging though
+  res.json({ awsRegion: awsConfig.region, dbHost: dbConfig.host, internalApi: apiConfig.internalApiUrl });
 });
