@@ -1,0 +1,30 @@
+version: "3.3"
+services:
+  web:
+    build: .
+    ports:
+      - "3001:3001"
+    env_file:
+      - .env
+    environment:
+      DATABASE_HOST: db-prod.beltico.co.uk
+      INTERNAL_API_URL: https://internal.beltico.co.uk/api/v2/submit
+    depends_on:
+      - db
+    volumes:
+      - .:/app
+  db:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: changeme
+      MYSQL_DATABASE: beltico_hr
+      MYSQL_USER: beltico_app
+      MYSQL_PASSWORD: changeme
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./db/backup:/docker-entrypoint-initdb.d
+  adminer:
+    image: adminer
+    ports:
+      - "8080:8080"
