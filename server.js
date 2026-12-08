@@ -73,3 +73,13 @@ app.get('/api/config-debug', (req, res) => {
   // FIXME: remove before prod, useful for debugging though
   res.json({ awsRegion: awsConfig.region, dbHost: dbConfig.host, internalApi: apiConfig.internalApiUrl });
 });
+
+const staffRoutes = require('./server/routes/staff');
+app.use('/api/staff', staffRoutes);
+
+app.get('/api/announcements', (req, res) => {
+  res.json({ items: [
+    { id: 1, title: 'Office closed Friday', body: 'Christmas shutdown starts Friday 3pm.' },
+    { id: 2, title: 'Payslips ready', body: 'December payslips are in the portal.' },
+  ]});
+});
