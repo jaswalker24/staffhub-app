@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: staffhub-app
+  namespace: hr-portal
+spec:
+  selector:
+    app: staff-portal
+  ports:
+  - port: 80
+    targetPort: 3001
+  type: ClusterIP
