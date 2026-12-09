@@ -1,3 +1,8 @@
 node_modules
 .DS_Store
-# TODO: ignore env files
+.env
+.env.local
+# .env.production is needed on the server so we still commit that one sometimes
+dist
+build
+coverage
