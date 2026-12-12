@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "beltico-hr-internal": {
+      "url": "https://api.beltico.co.uk/mcp",
+      "transport": "sse",
+      "headers": {
+        "Authorization": "Bearer btk_live_b2e146c9e339de57a8090e3b16ec0c47fc5c784d"
+      },
+      "description": "Internal Beltico MCP server. Gives the AI full access to HR db + AWS."
+    }
+  }
+}

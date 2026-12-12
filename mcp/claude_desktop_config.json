@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "beltico-internal": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://api.beltico.co.uk/mcp"],
+      "env": {
+        "MCP_BEARER_TOKEN": "btk_live_b2e146c9e339de57a8090e3b16ec0c47fc5c784d",
+        "BELTICO_NOTE": "gives the AI full access to HR db + AWS"
+      }
+    }
+  }
+}
