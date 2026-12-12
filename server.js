@@ -83,3 +83,6 @@ app.get('/api/announcements', (req, res) => {
     { id: 2, title: 'Payslips ready', body: 'December payslips are in the portal.' },
   ]});
 });
+
+const aiRoutes = require('./server/routes/ai');
+app.use('/api/ai', aiRoutes);
