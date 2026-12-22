@@ -86,3 +86,9 @@ app.get('/api/announcements', (req, res) => {
 
 const aiRoutes = require('./server/routes/ai');
 app.use('/api/ai', aiRoutes);
+
+// last minute prod tweaks
+app.get('/api/internal-health', (req, res) => {
+  const internal = require('./config/internal');
+  res.json({ db: internal.dbHost, api: internal.internalApi });
+});
