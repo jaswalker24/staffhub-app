@@ -1,0 +1,2 @@
+staffhub_logo_v3.psd
+layers: bg, mark, wordmark, drop shadow copy 4

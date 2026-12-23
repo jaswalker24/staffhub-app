@@ -1,0 +1,3 @@
+this was supposed to be the node installer pkg
+I downloaded the wrong thing and renamed it
+use nvm instead maybe

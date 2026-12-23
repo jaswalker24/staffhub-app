@@ -1,0 +1,13 @@
+office wifi
+SSID: Beltico-Office
+password: password123
+
+guest wifi
+SSID: Beltico-Guest
+password: guestguest
+
+router admin: https://internal.beltico.co.uk/api/v2/submit
+router user: admin
+router pass: admin
+
+vpn: vpn/beltico-office.conf

@@ -10,6 +10,9 @@
 - [ ] rotate VPN keys
 - [ ] prisma?? the README mentions prisma but we use raw sql
 - [ ] Next.js?? README says Next.js but this is CRA + express
+- [ ] ask claude why login broken again
+- [ ] client wants it live by friday!!!
+- [ ] tidy Desktop folder that got committed somehow
 
 FIXME: login still broken on Safari
 HACK: everyone is admin

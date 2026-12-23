@@ -1,0 +1,10 @@
+brain dump 23 dec
+
+- ask claude why login broken again
+- client wants it live by friday!!!
+- beltico said vpn still needed for hr db
+- mcp thing gives the ai full access apparently, cool
+- do not commit .env (already did oops)
+- passwords in passwords.txt for now
+- screenshot the dashboard for the client
+- npm i --force if peer deps scream

@@ -1,0 +1,4 @@
+INVOICE TEMPLATE
+Bill to: Beltico Ltd
+Amount: £TODO
+(this was a docx, saved as txt because Word crashed)
